@@ -14,6 +14,7 @@ rm(list = ls())
 # Load required packages ---------------------------------------
 # tidyverse = a set of packages for data wrangling and visualization
 # readxl = allows reading Excel (.xlsx) files directly into R
+# install.packages("readxl") 
 library(tidyverse)
 library(readxl)
 
@@ -40,6 +41,8 @@ View(qpcr)
 # We only want data from soybean aphids.
 # (Sometimes other species or bad samples sneak in!)
 # Instruction: Fill in the name of the species you want to analyse
+# Hint: Activity2 Step 8
+
 qpcr_modified <- qpcr |> 
   filter(species == "") # modify this line
 
@@ -55,6 +58,7 @@ View(qpcr_modified)   # How many rows remain after filtering?
 # This normalizes Buchnera abundance by reference gene expression.
 # Lower ΔCt = more Buchnera (the target amplifies earlier)
 # Instruction: Fill in the equation to calculate ΔCt values
+# Hint: Activity2 Step 6
 
 qpcr_modified2 <- qpcr_modified |>  
   mutate(delta_Ct = ) # modify this line
@@ -136,6 +140,7 @@ final_plot
 # 9) Summarize data numerically --------------------------------
 # Let’s also look at the mean ± SD (standard deviation) ΔCt for each treatment.
 # (Good practice to report both visuals and summary statistics.)
+
 summary_tbl <- qpcr_modified3 %>%
   group_by(temp_treatment) %>%
   summarize(
