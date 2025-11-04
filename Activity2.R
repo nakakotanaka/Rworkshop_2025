@@ -133,15 +133,21 @@ summary(my_iris)
 # Example: Using pipes to chain multiple steps together
 # ----------------------------------------------------------
 
-iris_means <- my_iris |>          # Step 1: start with my_iris dataset
-  group_by(Species) |>            # Step 2: group the data by flower species
-  summarize(                      # Step 3: for each species, calculate...
-    mean_sepal_length = mean(Sepal.Length),   # the average sepal length
-    mean_petal_length = mean(Petal.Length)    # and the average petal length
-  )
+x <- -100      # Step 1: Create a variable 'x' with a value of -100
 
-# View the summarized data
-iris_means
+abs(x)         # Step 2: Take the absolute value of x
+               # Result: 100
+
+log(abs(x))    # Step 3: Take the log of the absolute value of x
+               # Result: log(100) = 4.60517
+
+# Using a pipe (|>)
+x |> abs() |> log()
+# Step 4: Do the same thing, but more readably:
+#   Take x
+#   |> THEN take the absolute value
+#   |> THEN take the log
+# Result: 4.60517
 
 # 💡 Tip:
 # Use Ctrl + Shift + M (Windows) or Cmd + Shift + M (Mac)
@@ -206,7 +212,7 @@ iris_versicolor <- iris_modified |>
 # -------------------------------------------------------------
 # 🧩 Practice Questions
 # -------------------------------------------------------------
-# 1. Compare the iris_modified and iris_setosa datasets. 
+# 1. Compare the iris_modified and iris_versicolor datasets. 
 #    How are they different in size and content?
 # 2. Can you create two more datasets — one for each of the other species?
 #    Hint: filter(Species == "setosa") and filter(Species == "virginica")
@@ -218,7 +224,7 @@ iris_versicolor <- iris_modified |>
 # ----------------------------------------------------------
 
 # Let’s make a scatter plot to explore the relationship 
-# between Sepal.Length and Petal.Length in Iris setosa.
+# between Sepal.Length and Petal.Length in Iris versicolor.
 
 ggplot(data = iris_versicolor, aes(x = Sepal.Length, y = Petal.Length)) +
   geom_point() +
@@ -232,9 +238,9 @@ ggplot(data = iris_versicolor, aes(x = Sepal.Length, y = Petal.Length)) +
 # -------------------------------------------------------------
 # ❓ Discussion Questions
 # -------------------------------------------------------------
-# - What relationship do you see between sepal length and petal length in Iris setosa?
+# - What relationship do you see between sepal length and petal length in Iris versicolor?
 # - Does petal length tend to increase as sepal length increases?
-# - Try making similar plots for versicolor and virginica — what changes?
+# - Try making similar plots for setosa and virginica — what changes?
 # -------------------------------------------------------------
 
 
